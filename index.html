@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC General Awaernes Quiz</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #00ffcc;
+}
+
+.timer {
+    text-align: center;
+    color: yellow;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.question {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.options div {
+    background: #2a2a2a;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.options div:hover {
+    background: #444;
+}
+
+.selected { background: #007bff !important; }
+.correct { background: green !important; }
+.wrong { background: red !important; }
+
+.answer-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+#submitBtn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: orange;
+    border: none;
+    border-radius: 10px;
+}
+
+.result {
+    text-align: center;
+    font-size: 22px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>SSC General Awareness Quiz (50 Questions)</h1>
+    <div class="timer" id="timer">Time: 60:00</div>
+
+    <div id="quiz"></div>
+
+    <button id="submitBtn">Result देखें</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+
+const questions = [
+{q:"1. साइमन कमीशन भारत कब आया?", options:["1925","1927","1928","1930"], answer:1},
+{q:"2. इलाहाबाद स्तंभ लेख किससे संबंधित है?", options:["अशोक","समुद्रगुप्त","चंद्रगुप्त","हर्ष"], answer:1},
+{q:"3. मोंटेग्यू-चेम्सफोर्ड सुधार कब लागू हुए?", options:["1909","1919","1935","1942"], answer:1},
+{q:"4. वर्नाक्युलर प्रेस एक्ट किसने लागू किया?", options:["डलहौजी","लिटन","कर्जन","वेलेजली"], answer:1},
+{q:"5. नालंदा विश्वविद्यालय किस काल में था?", options:["मौर्य","गुप्त","पाल","चोल"], answer:2},
+
+{q:"6. अनुच्छेद 370 किस राज्य से संबंधित था?", options:["पंजाब","जम्मू-कश्मीर","असम","गोवा"], answer:1},
+{q:"7. राज्यसभा का कार्यकाल कितना होता है?", options:["4","5","6","7"], answer:2},
+{q:"8. CAG की नियुक्ति कौन करता है?", options:["PM","राष्ट्रपति","लोकसभा","SC"], answer:1},
+{q:"9. शून्य काल किसमें होता है?", options:["लोकसभा","राज्यसभा","दोनों","कोई नहीं"], answer:2},
+{q:"10. न्यायिक पुनरावलोकन किससे संबंधित है?", options:["कार्यपालिका","विधायिका","न्यायपालिका","मीडिया"], answer:2},
+
+{q:"11. ओजोन परत कहाँ है?", options:["क्षोभमंडल","समताप मंडल","आयन मंडल","बहिर्मंडल"], answer:1},
+{q:"12. भूकंप किससे मापा जाता है?", options:["थर्मामीटर","रिक्टर","बैरोमीटर","हाइग्रोमीटर"], answer:1},
+{q:"13. ट्रोपोस्फियर ऊँचाई?", options:["8-18 km","20-30","30-40","50"], answer:0},
+{q:"14. सबसे लंबी नदी?", options:["गंगा","अमेजन","नील","यांग्त्ज़े"], answer:2},
+{q:"15. कर्क रेखा भारत में कितने राज्यों से गुजरती है?", options:["6","7","8","9"], answer:2},
+
+{q:"16. ATP क्या है?", options:["Energy molecule","Protein","Acid","None"], answer:0},
+{q:"17. सबसे बड़ी ग्रंथि?", options:["हृदय","यकृत","फेफड़ा","गुर्दा"], answer:1},
+{q:"18. इंसुलिन कहाँ बनता है?", options:["यकृत","अग्न्याशय","हृदय","फेफड़ा"], answer:1},
+{q:"19. DNA खोज?", options:["वॉटसन-क्रिक","न्यूटन","डार्विन","आइंस्टीन"], answer:0},
+{q:"20. सोडियम पानी में क्यों तैरता है?", options:["कम घनत्व","भारी","गर्म","कोई नहीं"], answer:0},
+
+{q:"21. GDP क्या है?", options:["Domestic Product","Global","General","None"], answer:0},
+{q:"22. योजना आयोग कब खत्म हुआ?", options:["2012","2014","2015","2016"], answer:2},
+{q:"23. GST कब लागू?", options:["2016","2017","2018","2019"], answer:1},
+{q:"24. RBI राष्ट्रीयकरण?", options:["1935","1949","1969","1980"], answer:1},
+{q:"25. बैंक दर कौन तय करता?", options:["Govt","RBI","IMF","WB"], answer:1},
+
+{q:"26. खिलजी वंश संस्थापक?", options:["अलाउद्दीन","जलालुद्दीन","कुतुबुद्दीन","बलबन"], answer:1},
+{q:"27. ताजमहल किसने बनाया?", options:["अकबर","जहांगीर","शाहजहां","औरंगजेब"], answer:2},
+{q:"28. पानीपत प्रथम युद्ध?", options:["1526","1556","1761","1707"], answer:0},
+{q:"29. हुमायूंनामा किसने लिखा?", options:["गुलबदन","बाबर","अकबर","जहांगीर"], answer:0},
+{q:"30. फतेहपुर सीकरी किसने बनवाया?", options:["बाबर","अकबर","जहांगीर","शाहजहां"], answer:1},
+
+{q:"31. राष्ट्रीय खेल?", options:["हॉकी","क्रिकेट","फुटबॉल","कोई नहीं"], answer:3},
+{q:"32. ISRO स्थापना?", options:["1962","1969","1972","1980"], answer:1},
+{q:"33. पहला उपग्रह?", options:["आर्यभट्ट","भास्कर","रोहिणी","INSAT"], answer:0},
+{q:"34. पहला परमाणु परीक्षण?", options:["1965","1974","1984","1998"], answer:1},
+{q:"35. पोखरण कहाँ?", options:["गुजरात","राजस्थान","MP","पंजाब"], answer:1},
+
+{q:"36. पंचशील किससे जुड़ा?", options:["अर्थ","विदेश नीति","संविधान","न्याय"], answer:1},
+{q:"37. NAM संस्थापक?", options:["नेहरू","गांधी","पटेल","राजेंद्र"], answer:0},
+{q:"38. UNO सदस्य?", options:["190","192","193","195"], answer:2},
+{q:"39. WHO HQ?", options:["पेरिस","जिनेवा","NY","लंदन"], answer:1},
+{q:"40. SAARC देश?", options:["6","7","8","9"], answer:2},
+
+{q:"41. सतलुज कहाँ से निकलती?", options:["तिब्बत","भारत","नेपाल","भूटान"], answer:0},
+{q:"42. सबसे बड़ा मरुस्थल?", options:["सहारा","गोबी","थार","अटाकामा"], answer:0},
+{q:"43. ज्वार-भाटा कारण?", options:["हवा","चंद्रमा","सूर्य","पृथ्वी"], answer:1},
+{q:"44. दक्षिणी ध्रुव?", options:["आर्कटिक","अंटार्कटिका","ग्रीनलैंड","अलास्का"], answer:1},
+{q:"45. ब्लैक सॉयल?", options:["गेहूं","चावल","कपास","गन्ना"], answer:2},
+
+{q:"46. RBC काम?", options:["ऑक्सीजन","पाचन","हड्डी","सफाई"], answer:0},
+{q:"47. हृदय कक्ष?", options:["2","3","4","5"], answer:2},
+{q:"48. प्लाज्मा?", options:["ठोस","तरल","गैस","चौथी अवस्था"], answer:3},
+{q:"49. न्यूटन 3rd नियम?", options:["F=ma","Action-Reaction","गति","ऊर्जा"], answer:1},
+{q:"50. गुरुत्वाकर्षण खोज?", options:["आइंस्टीन","न्यूटन","गैलीलियो","टेस्ला"], answer:1}
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    let div = document.createElement("div");
+    div.classList.add("question");
+
+    let q = document.createElement("p");
+    q.innerText = item.q;
+    div.appendChild(q);
+
+    let optDiv = document.createElement("div");
+    optDiv.classList.add("options");
+
+    let answerText = document.createElement("div");
+    answerText.classList.add("answer-text");
+
+    item.options.forEach((opt, i) => {
+        let option = document.createElement("div");
+        option.innerText = opt;
+
+        option.onclick = () => {
+            userAnswers[index] = i;
+            [...optDiv.children].forEach(el => el.classList.remove("selected"));
+            option.classList.add("selected");
+        };
+
+        optDiv.appendChild(option);
+    });
+
+    div.appendChild(optDiv);
+    div.appendChild(answerText);
+    quiz.appendChild(div);
+});
+
+document.getElementById("submitBtn").onclick = () => {
+    let score = 0;
+
+    document.querySelectorAll(".question").forEach((qDiv, index) => {
+        const options = qDiv.querySelectorAll(".options div");
+        const answerText = qDiv.querySelector(".answer-text");
+
+        options.forEach((opt, i) => {
+            if (i === questions[index].answer) opt.classList.add("correct");
+            if (userAnswers[index] === i && i !== questions[index].answer) opt.classList.add("wrong");
+        });
+
+        let selected = userAnswers[index] !== null ? questions[index].options[userAnswers[index]] : "Not Attempted";
+        let correct = questions[index].options[questions[index].answer];
+
+        answerText.innerHTML = "👉 आपका उत्तर: " + selected + "<br>✅ सही उत्तर: " + correct;
+
+        if (userAnswers[index] === questions[index].answer) score++;
+    });
+
+    document.getElementById("result").innerText = "आपका स्कोर: " + score + " / " + questions.length;
+};
+
+let time = 3600;
+
+setInterval(() => {
+    let m = Math.floor(time / 60);
+    let s = time % 60;
+
+    document.getElementById("timer").innerText =
+        "Time: " + (m<10?"0"+m:m) + ":" + (s<10?"0"+s:s);
+
+    if (time > 0) time--;
+}, 1000);
+
+</script>
+
+</body>
+</html>
